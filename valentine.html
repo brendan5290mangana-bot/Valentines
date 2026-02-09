@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Princess 💘</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at top, #ffb6c1, #ff4d79);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+  }
+
+  .container {
+    text-align: center;
+    color: white;
+    padding: 20px;
+    z-index: 2;
+  }
+
+  h1 {
+    font-size: 2.4rem;
+    min-height: 90px;
+  }
+
+  .highlight {
+    color: #fff8b0;
+    text-shadow: 0 0 10px #fff8b0, 0 0 20px #ffeb3b, 0 0 30px #ffeb3b;
+    animation: glow 1.5s infinite alternate;
+  }
+
+  @keyframes glow {
+    from {
+      text-shadow: 0 0 10px #fff8b0, 0 0 20px #ffeb3b, 0 0 30px #ffeb3b;
+    }
+    to {
+      text-shadow: 0 0 20px #fff8b0, 0 0 30px #ffeb3b, 0 0 40px #ffeb3b;
+    }
+  }
+
+  .buttons {
+    margin-top: 20px;
+  }
+
+  button {
+    padding: 14px 30px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    margin: 10px;
+  }
+
+  #yesBtn {
+    background: white;
+    color: #ff2f68;
+    box-shadow: 0 0 20px rgba(255,255,255,0.7);
+  }
+
+  #noBtn {
+    background: transparent;
+    color: white;
+    border: 2px solid white;
+    position: relative;
+  }
+
+  /* 💚 Spotify Button */
+  .spotify-btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 26px;
+    border-radius: 50px;
+    background: #1DB954;
+    color: white;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 600;
+    animation: pulse 1.8s infinite;
+  }
+
+  @keyframes pulse {
+    0% {
+      transform: scale(1);
+      box-shadow: 0 0 15px rgba(29,185,84,0.6);
+    }
+    50% {
+      transform: scale(1.08);
+      box-shadow: 0 0 30px rgba(29,185,84,0.9);
+    }
+    100% {
+      transform: scale(1);
+      box-shadow: 0 0 15px rgba(29,185,84,0.6);
+    }
+  }
+
+  /* 💖 Floating Hearts */
+  .heart {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    background: red;
+    transform: rotate(45deg);
+    animation: floatUp linear infinite;
+  }
+
+  .heart::before,
+  .heart::after {
+    content: '';
+    width: 18px;
+    height: 18px;
+    background: red;
+    border-radius: 50%;
+    position: absolute;
+  }
+
+  .heart::before { top: -9px; left: 0; }
+  .heart::after { left: -9px; top: 0; }
+
+  @keyframes floatUp {
+    from { bottom: -10%; opacity: 1; }
+    to { bottom: 110%; opacity: 0; transform: translateX(-40px); }
+  }
+
+  /* 🎉 Confetti */
+  .confetti {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: hsl(var(--hue), 100%, 60%);
+    animation: confettiFall 2s linear forwards;
+  }
+
+  @keyframes confettiFall {
+    to {
+      transform: translateY(100vh) rotate(720deg);
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="container" id="content">
+  <h1 id="text"></h1>
+
+  <!-- Spotify -->
+  <a
+    href="https://open.spotify.com/search/For%20Tonight%20Giveon"
+    target="_blank"
+    class="spotify-btn"
+  >
+    ▶ Play “For Tonight” on Spotify 💚
+  </a>
+
+  <div class="buttons">
+    <button id="yesBtn" onclick="sayYes()">Yes 💕</button>
+    <button id="noBtn">No 😳</button>
+  </div>
+</div>
+
+<script>
+  /* ✨ Typewriter with glowing "Princess" */
+  const fullMessage = "Hey Princess 💖\nWill you be my Valentine?";
+  const glowingWord = "Princess";
+  let i = 0;
+  const textEl = document.getElementById("text");
+
+  function typeText() {
+    if (i < fullMessage.length) {
+      let current = fullMessage.slice(0, i + 1);
+      if (current.includes(glowingWord)) {
+        current = current.replace(glowingWord, `<span class="highlight">${glowingWord}</span>`);
+      }
+      textEl.innerHTML = current.replace("\n", "<br>");
+      i++;
+      setTimeout(typeText, 60);
+    }
+  }
+  typeText();
+
+  /* 💖 Floating hearts */
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = 4 + Math.random() * 3 + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 7000);
+  }, 350);
+
+  /* 😳 No button runs away (desktop & mobile) */
+  const noBtn = document.getElementById("noBtn");
+
+  function moveNoBtn() {
+    const moveX = (Math.random() * 150 - 75);
+    const moveY = (Math.random() * 150 - 75);
+    noBtn.style.transform = `translate(${moveX}px, ${moveY}px)`;
+  }
+
+  // Desktop hover
+  noBtn.addEventListener("mouseenter", moveNoBtn);
+  // Mobile touch
+  noBtn.addEventListener("touchstart", moveNoBtn);
+
+  /* 🎉 Yes = confetti + hearts */
+  function sayYes() {
+    document.getElementById("content").innerHTML =
+      "<h1>YAY 💘<br>Best Valentine Ever 🥰</h1>";
+
+    for (let i = 0; i < 120; i++) {
+      const c = document.createElement("div");
+      c.className = "confetti";
+      c.style.left = Math.random() * 100 + "vw";
+      c.style.top = "-10px";
+      c.style.setProperty("--hue", Math.random() * 360);
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 2000);
+    }
+  }
+</script>
+
+</body>
+</html>
